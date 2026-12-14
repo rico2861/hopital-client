@@ -11,4 +11,6 @@ app.use('/api/patients', require('./routes/patient'))
 app.use('/api/consultations', require('./routes/consultation'))
 app.use('/api/prescriptions', require('./routes/prescription'))
 
-app.listen(3000, () => console.log('🏥 Server Start on http://localhost:3000'))
+const port = process.env.PORT || 3000
+
+app.listen(port, () => console.log(`🏥 Server Start on http://localhost:${port}`))
