@@ -1,4 +1,4 @@
-# Gestion Hôpital – Client React
+# Gestion Hôpital – Client Canado Technique 
 Liste des étudiants du groupe
 
 Lamarre Marly
