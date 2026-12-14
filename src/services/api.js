@@ -9,15 +9,30 @@ async function request(path, method = 'GET', body) {
       headers: { 'Content-Type': 'application/json' },
       body: body ? JSON.stringify(body) : undefined
     })
-  } catch {
-    throw new Error('Serveur injoignable. Vérifiez que l’API est démarrée.')
+  } catch (error) {
+    console.error(`[API] ${method} ${path} request failed`, error)
+    throw new Error('Une erreur est survenue. Veuillez réessayer.')
   }
 
-  const data = await response.json()
+  let data
+  try {
+    data = await response.json()
+  } catch (error) {
+    console.error(`[API] ${method} ${path} returned an invalid response`, error)
+    throw new Error('Une erreur est survenue. Veuillez réessayer.')
+  }
 
   if (!response.ok) {
     const linked = /foreign key/i.test(data.error)
-    throw new Error(linked ? 'Action impossible : cet enregistrement est lié à d’autres données.' : data.error)
+    console.error(`[API] ${method} ${path} failed with status ${response.status}`, data.error)
+    if (response.status >= 500) {
+      throw new Error('Une erreur est survenue. Veuillez réessayer.')
+    }
+    throw new Error(
+      linked
+        ? 'Action impossible : cet enregistrement est lié à d’autres données.'
+        : data.error || 'Une erreur est survenue. Veuillez réessayer.'
+    )
   }
 
   return data
